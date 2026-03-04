@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Certificate Monitor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial;padding:20px;background:#f5f5f5}
+table{width:100%;background:white;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #ddd}
+button{padding:8px 12px;margin:5px}
+</style>
+</head>
+<body>
+
+<h2>Certificate Monitor</h2>
+
+<input id="isin" placeholder="Insert ISIN">
+<button onclick="add()">Add</button>
+
+<table id="table">
+<tr>
+<th>ISIN</th>
+<th>Price</th>
+<th>Barrier Dist</th>
+<th>Autocall Dist</th>
+<th>Remove</th>
+</tr>
+</table>
+
+<script>
+
+let data=[]
+
+function add(){
+let isin=document.getElementById("isin").value
+data.push(isin)
+render()
+}
+
+function remove(i){
+data.splice(i,1)
+render()
+}
+
+function render(){
+let t=document.getElementById("table")
+t.innerHTML=`<tr>
+<th>ISIN</th>
+<th>Price</th>
+<th>Barrier</th>
+<th>Autocall</th>
+<th></th>
+</tr>`
+
+data.forEach((d,i)=>{
+t.innerHTML+=`
+<tr>
+<td>${d}</td>
+<td>live</td>
+<td>-</td>
+<td>-</td>
+<td><button onclick="remove(${i})">X</button></td>
+</tr>`
+})
+}
+
+</script>
+
+</body>
+</html>
